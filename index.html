@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Typing Speed Test — measure your words per minute and accuracy in English or Vietnamese, right in your browser.">
+  <title>Typing Speed Test — How fast do you type?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">⌨️ Typing · No account needed</span>
+      <h1>Typing Speed <span>Test</span></h1>
+      <p>Type the passage as fast and accurately as you can. Your speed and accuracy update live.<br><em>Đo tốc độ gõ phím (từ/phút) và độ chính xác — tiếng Anh hoặc tiếng Việt.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statBest">—</b><span>best WPM</span></div>
+        <div class="stat"><b id="statTests">0</b><span>tests finished</span></div>
+        <div class="stat"><b id="statAvg">—</b><span>average WPM</span></div>
+        <div class="stat"><b id="statAcc">—</b><span>best accuracy</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your test</h2>
+        <div class="controls">
+          <div class="field">
+            <label>Duration</label>
+            <div class="chips" id="durationChips">
+              <button type="button" data-seconds="30">30s</button>
+              <button type="button" data-seconds="60" class="active">60s</button>
+              <button type="button" data-seconds="120">120s</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Language</label>
+            <div class="chips" id="langChips">
+              <button type="button" data-lang="en" class="active">English</button>
+              <button type="button" data-lang="vi">Tiếng Việt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scoreboard" aria-live="polite">
+          <div class="score"><b id="timeValue">60</b><span>seconds left</span></div>
+          <div class="score"><b id="wpmValue">0</b><span>WPM</span></div>
+          <div class="score"><b id="accValue">100%</b><span>accuracy</span></div>
+          <div class="score"><b id="charValue">0</b><span>characters</span></div>
+        </div>
+
+        <p class="passage" id="passage" aria-label="Passage to type"></p>
+        <textarea id="typingInput" rows="3" placeholder="Start typing here — the clock starts on your first keystroke…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <p class="muted" id="resultNote">Pick a duration and language, then just start typing.</p>
+
+        <div class="btn-row">
+          <button class="btn primary" id="restartBtn" type="button">↻ Restart</button>
+          <button class="btn" id="newTextBtn" type="button">New passage</button>
+          <button class="btn" id="copyBtn" type="button">Copy result</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent tests</h2>
+        <ul class="history" id="historyList"><li class="muted">No finished tests yet — your last 5 results will appear here.</li></ul>
+        <p class="muted">WPM counts every 5 correct characters as one word, the standard typing-test rule. Results are stored only in your browser.</p>
+      </section>
+    </main>
+    <footer><p>Built as one small static site — no account, no uploads, everything runs locally.</p></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
